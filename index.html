@@ -115,9 +115,85 @@ html.present .bar:hover, html.present .bar:focus-within { opacity: 1; }
   .bar .count { min-width: 50px; }
 }
 @media print {
-  .bar { display: none; }
-  body { padding-bottom: 0; }
+  @page {
+    size: A4;
+    margin: 18mm 16mm 20mm;
+  }
+  .bar { display: none !important; }
+  html, body {
+    background: #fff;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  main, header { max-width: none; margin: 0; }
+  header {
+    padding-top: 0;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  h1 { font-size: 16pt; margin-bottom: .4rem; }
+  .author { font-size: 11pt; color: var(--ink); }
+  .event { font-size: 9.5pt; }
+  h2 {
+    font-size: 13pt;
+    margin: 1.6rem 0 .7rem;
+    padding-top: .7rem;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  p, li, blockquote, .slide, table, img, .caption {
+    orphans: 3;
+    widows: 3;
+  }
+  .slide {
+    margin: 1rem 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
   .slide::before { display: none; }
+  blockquote {
+    background: var(--quote-bg);
+    border-left: 2.5pt solid var(--rule);
+    padding: .65rem .9rem .15rem;
+    font-size: 9.5pt;
+  }
+  blockquote .zh-line { font-size: 10.5pt; line-height: 1.7; }
+  img {
+    max-height: none;
+    max-width: 100%;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  img[src$="fig_01.svg"] { width: 70%; }
+  img[src$="bibliometrics.svg"] { width: 92%; max-height: 210mm; }
+  img[src$="fig_03.jpg"] { width: 55%; }
+  .caption { break-before: avoid; page-break-before: avoid; }
+  table {
+    font-size: 8.5pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  thead th { font-size: 7.5pt; }
+  .table-wrap { overflow: visible; }
+  .footnotes {
+    font-size: 8.5pt;
+    margin-top: 1.5rem;
+  }
+  .footnotes h2 { font-size: 11pt; }
+  /* Always show Chinese in print, never dim for presentation mode */
+  html.no-zh .zh, .zh { display: inline !important; }
+  html.no-zh .zh-line, .zh-line { display: block !important; }
+  html.present main > *,
+  html.present header,
+  html.present main > .slide.active {
+    opacity: 1 !important;
+  }
+  a { color: inherit; text-decoration: none; }
+  a.footnote-ref { color: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>

@@ -1,0 +1,6 @@
+/* Justify text in Live Preview and Reading View */
+.cm-content,
+.markdown-preview-view {
+  text-align: justify;
+}
+
